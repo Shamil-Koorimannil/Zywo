@@ -1,10 +1,11 @@
 "use client";
 
+import { contactEmail, hubLocation, enquiryServices } from "@/data/contact";
 import React, { useState } from "react";
 import { ArrowUpRight, Send, CheckCircle2, MessageSquare, Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export default function ContactSection() {
-  const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>(["Advertising Strategy & Data"]);
+  const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>([enquiryServices[0]]);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -34,7 +35,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-28 md:py-36 bg-[#f8fafc] text-zywo-navy border-t border-zywo-navy/[0.06]">
+    <section id="contact" className="relative py-28 md:py-36 bg-zywo-light text-zywo-navy border-t border-zywo-navy/[0.06]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
@@ -54,9 +55,9 @@ export default function ContactSection() {
           {/* Left Column: Direct Communication Channels & Facts */}
           <div className="lg:col-span-5 space-y-6">
             {/* WhatsApp Card */}
-            <div className="p-8 rounded-3xl bg-white border border-zywo-navy/[0.06] shadow-sm">
-              <div className="flex items-center gap-3 text-xs font-sans font-semibold uppercase tracking-wider text-emerald-600 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="p-8 rounded-3xl bg-zywo-white border border-zywo-navy/[0.06] shadow-sm">
+              <div className="flex items-center gap-3 text-xs font-sans font-semibold uppercase tracking-wider text-zywo-emerald600 mb-2">
+                <span className="w-2 h-2 rounded-full bg-zywo-emerald500 animate-pulse" />
                 <span>Fastest Response</span>
               </div>
               <h3 className="font-display font-bold text-xl text-zywo-navy mb-2">
@@ -69,7 +70,7 @@ export default function ContactSection() {
                 href="https://wa.me/916282881159?text=Hi%20Zywo%2C%20let's%20talk%20about%20a%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-sans font-semibold tracking-wider uppercase hover:bg-emerald-700 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zywo-emerald600 text-zywo-white text-xs font-sans font-semibold tracking-wider uppercase hover:bg-zywo-emerald700 transition-colors shadow-sm"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Chat on WhatsApp</span>
@@ -77,7 +78,7 @@ export default function ContactSection() {
             </div>
 
             {/* Direct Phone & Email Card */}
-            <div className="p-8 rounded-3xl bg-white border border-zywo-navy/[0.06] shadow-sm space-y-6">
+            <div className="p-8 rounded-3xl bg-zywo-white border border-zywo-navy/[0.06] shadow-sm space-y-6">
               <div className="flex items-start gap-4">
                 <div className="p-3 rounded-2xl bg-zywo-soft text-zywo-navy shrink-0">
                   <Phone className="w-4 h-4" />
@@ -104,10 +105,10 @@ export default function ContactSection() {
                     Official Email
                   </span>
                   <a
-                    href="mailto:hello@zywo.com"
+                    href={`mailto:${contactEmail}`}
                     className="font-display font-bold text-base text-zywo-navy hover:text-zywo-periwinkle transition-colors"
                   >
-                    hello@zywo.com
+                    {contactEmail}
                   </a>
                 </div>
               </div>
@@ -118,10 +119,10 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="text-[11px] font-sans font-semibold uppercase tracking-widest text-zywo-muted block mb-1">
-                    Hub Locations
+                    Hub Location
                   </span>
                   <div className="font-sans font-medium text-sm text-zywo-slate">
-                    Calicut & Malappuram, Kerala, India
+                    {hubLocation}
                   </div>
                   <div className="text-xs text-zywo-muted mt-0.5">
                     Serving Kerala, pan-India, and internationally in the GCC.
@@ -133,10 +134,10 @@ export default function ContactSection() {
 
           {/* Right Column: Interactive Brief Form */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-12 rounded-3xl bg-white border border-zywo-navy/[0.08] shadow-[0_4px_24px_rgba(15,23,42,0.03)]">
+            <div className="p-8 sm:p-12 rounded-3xl bg-zywo-white border border-zywo-navy/[0.08] shadow-[0_4px_24px_rgb(var(--color-navy)_/_0.03)]">
               {isSubmitted ? (
                 <div className="py-16 text-center flex flex-col items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
+                  <div className="w-16 h-16 rounded-full bg-zywo-emerald50 text-zywo-emerald600 flex items-center justify-center mb-6">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h3 className="font-display font-bold text-2xl sm:text-3xl text-zywo-navy mb-3">
@@ -147,7 +148,7 @@ export default function ContactSection() {
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-zywo-navy text-white text-xs font-sans font-semibold uppercase tracking-wider hover:bg-zywo-navy/90 transition-all shadow-sm"
+                    className="px-6 py-2.5 rounded-full bg-zywo-navy text-zywo-white text-xs font-sans font-semibold uppercase tracking-wider hover:bg-zywo-navy/90 transition-all shadow-sm"
                   >
                     Send Another Inquiry
                   </button>
@@ -160,25 +161,17 @@ export default function ContactSection() {
                       Select required capabilities:
                     </label>
                     <div className="flex flex-wrap gap-2">
-                      {[
-                        "Advertising Strategy & Data",
-                        "Paid Media (Meta & Google)",
-                        "Commercial Video & AI Ads",
-                        "Brand Identity & Positioning",
-                        "High-Conversion Web Platforms",
-                        "Lead Generation & Funnels",
-                        "Social Media Ecosystems",
-                        "Attribution & Analytics",
-                      ].map((item) => {
+                      {enquiryServices.map((item) => {
                         const active = selectedDisciplines.includes(item);
                         return (
                           <button
                             type="button"
                             key={item}
+                            aria-pressed={active}
                             onClick={() => toggleDiscipline(item)}
                             className={`px-3.5 py-1.5 rounded-full text-xs font-sans font-medium transition-all ${
                               active
-                                ? "bg-zywo-navy text-white shadow-xs"
+                                ? "bg-zywo-navy text-zywo-white shadow-xs"
                                 : "bg-zywo-soft text-zywo-slate hover:bg-zywo-periwinkleLight/60"
                             }`}
                           >
@@ -201,7 +194,7 @@ export default function ContactSection() {
                         placeholder="Your Name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-white text-zywo-navy text-sm font-sans outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-zywo-white text-zywo-navy text-sm font-sans outline-none transition-all"
                       />
                     </div>
 
@@ -215,7 +208,7 @@ export default function ContactSection() {
                         placeholder="+91 98765 43210"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-white text-zywo-navy text-sm font-sans outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-zywo-white text-zywo-navy text-sm font-sans outline-none transition-all"
                       />
                     </div>
                   </div>
@@ -229,7 +222,7 @@ export default function ContactSection() {
                       placeholder="founder@yourcompany.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-white text-zywo-navy text-sm font-sans outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-zywo-white text-zywo-navy text-sm font-sans outline-none transition-all"
                     />
                   </div>
 
@@ -243,14 +236,14 @@ export default function ContactSection() {
                       placeholder="Tell us about your brand goals, scope, and estimated timeframe..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-white text-zywo-navy text-sm font-sans outline-none transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-zywo-soft/50 border border-zywo-navy/[0.08] focus:border-zywo-periwinkle focus:bg-zywo-white text-zywo-navy text-sm font-sans outline-none transition-all resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-full bg-zywo-navy text-white text-xs font-sans font-semibold tracking-wider uppercase hover:bg-zywo-navy/90 transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
+                    className="w-full py-4 rounded-full bg-zywo-navy text-zywo-white text-xs font-sans font-semibold tracking-wider uppercase hover:bg-zywo-navy/90 transition-all flex items-center justify-center gap-2 shadow-sm disabled:opacity-50"
                   >
                     <span>{isSubmitting ? "Sending Brief..." : "Submit Project Brief"}</span>
                     <Send className="w-3.5 h-3.5" />

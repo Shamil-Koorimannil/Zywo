@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SelectedWork from "@/components/SelectedWork";
 import {
   ArrowUpRight,
   Sparkles,
@@ -80,20 +81,6 @@ export default function WorkPage() {
       imageSrc: "/images/projects/lamar-bathtub.webp",
     },
     {
-      id: "shairan",
-      client: "Shairan Cafe",
-      title: "Shairan Cafe — Modern Bakery & Coffee House",
-      subtitle: "Culinary Identity, Packaging & Social Engagement",
-      category: "Hospitality & Packaging",
-      categoryKey: "branding",
-      impactMetric: "4.8x",
-      impactLabel: "Social ROAS",
-      description:
-        "Crafting a contemporary culinary identity for an artisanal coffee house and dessert bakery. From tactile packaging design and dessert photography to high-retention social media reels.",
-      tags: ["Hospitality Branding", "Packaging Design", "Food Photography"],
-      imageSrc: "/images/projects/shairan-kunafa.webp",
-    },
-    {
       id: "edhwi",
       client: "Edhwi",
       title: "Edhwi — Modern Lifestyle Apparel",
@@ -129,23 +116,27 @@ export default function WorkPage() {
       : projects.filter((p) => p.categoryKey === activeFilter);
 
   return (
-    <main className="relative min-h-screen glass-page-bg text-[#171923] selection:bg-[#F0EBFF] selection:text-[#171923] overflow-x-hidden">
+    <main className="relative min-h-screen bg-zywo-mist text-zywo-ink selection:bg-zywo-violetTint selection:text-zywo-ink overflow-x-hidden">
       <Navbar />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-24 space-y-12 sm:space-y-16">
-        {/* 1. Header Container */}
+      <div className="pt-20">
+        <SelectedWork />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-12 sm:space-y-16">
+        {/* All Case Studies Archive Header */}
         <section className="glass-card-lg p-6 sm:p-10 lg:p-12">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0EBFF] border border-[#A78BFA]/25 text-[#A78BFA] text-[11px] font-semibold tracking-wider uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
-              <span>PROVEN CLIENT OUTCOMES</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zywo-violetTint border border-zywo-violet/25 text-zywo-violet text-[11px] font-semibold tracking-wider uppercase">
+              <Sparkles className="w-3.5 h-3.5 text-zywo-violet" />
+              <span>CASE STUDY ARCHIVE</span>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-[#171923] tracking-tight leading-[1.1]">
-              Selected Work & Case Studies
-            </h1>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-zywo-ink tracking-tight leading-[1.1]">
+              Explore All Projects by Discipline
+            </h2>
 
-            <p className="text-sm sm:text-base text-[#646778] font-normal leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-zywo-copy font-normal leading-relaxed max-w-2xl">
               Every project is an investment in market authority. We partner with ambitious leaders to engineer campaigns, brand identities, and digital platforms that deliver verifiable commercial impact.
             </p>
 
@@ -159,8 +150,8 @@ export default function WorkPage() {
                     onClick={() => setActiveFilter(c.key)}
                     className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all ${
                       isActive
-                        ? "bg-[#171923] text-white shadow-xs"
-                        : "bg-white/80 hover:bg-white text-[#646778] border border-[#E3E5EE]"
+                        ? "bg-zywo-ink text-zywo-white shadow-xs"
+                        : "bg-zywo-white/80 hover:bg-zywo-white text-zywo-copy border border-zywo-line"
                     }`}
                   >
                     {c.label}
@@ -177,47 +168,47 @@ export default function WorkPage() {
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
-                className="glass-card-sm p-5 sm:p-6 flex flex-col justify-between group hover:border-[#7699F8]/40 transition-all duration-200"
+                className="glass-card-sm p-5 sm:p-6 flex flex-col justify-between group hover:border-zywo-blue/40 transition-all duration-200"
               >
                 <div className="space-y-4">
                   {/* Image container */}
-                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 border border-white/90 shadow-2xs">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-zywo-soft border border-zywo-white/90 shadow-2xs">
                     <img
                       src={project.imageSrc}
                       alt={project.title}
                       className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-300"
                     />
                     {/* Impact Badge */}
-                    <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md border border-white/90 shadow-xs flex items-center gap-1.5">
-                      <TrendingUp className="w-3 h-3 text-[#16A34A]" />
-                      <span className="text-[11px] font-extrabold text-[#171923]">{project.impactMetric}</span>
-                      <span className="text-[10px] text-[#646778] hidden sm:inline">{project.impactLabel}</span>
+                    <div className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-zywo-white/95 backdrop-blur-md border border-zywo-white/90 shadow-xs flex items-center gap-1.5">
+                      <TrendingUp className="w-3 h-3 text-zywo-green" />
+                      <span className="text-[11px] font-extrabold text-zywo-ink">{project.impactMetric}</span>
+                      <span className="text-[10px] text-zywo-copy hidden sm:inline">{project.impactLabel}</span>
                     </div>
 
-                    <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#171923]/80 backdrop-blur-sm text-white text-[10px] font-mono tracking-wider uppercase">
+                    <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-zywo-ink/80 backdrop-blur-sm text-zywo-white text-[10px] font-mono tracking-wider uppercase">
                       {project.client}
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-[#7699F8] block mb-1">
+                    <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-zywo-blue block mb-1">
                       {project.category}
                     </span>
-                    <h3 className="font-display font-bold text-base text-[#171923] group-hover:text-[#7699F8] transition-colors leading-snug">
+                    <h3 className="font-display font-bold text-base text-zywo-ink group-hover:text-zywo-blue transition-colors leading-snug">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-[#646778] leading-relaxed line-clamp-3 mt-1.5">
+                    <p className="text-xs text-zywo-copy leading-relaxed line-clamp-3 mt-1.5">
                       {project.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-[#E3E5EE]/60 flex items-center justify-between">
+                <div className="pt-4 mt-4 border-t border-zywo-line/60 flex items-center justify-between">
                   <div className="flex flex-wrap gap-1">
                     {project.tags.slice(0, 2).map((tag, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2 py-0.5 rounded-md bg-white border border-[#E3E5EE] text-[10px] font-medium text-[#646778]"
+                        className="px-2 py-0.5 rounded-md bg-zywo-white border border-zywo-line text-[10px] font-medium text-zywo-copy"
                       >
                         {tag}
                       </span>
@@ -226,7 +217,7 @@ export default function WorkPage() {
 
                   <Link
                     href="/contact"
-                    className="w-7 h-7 rounded-full bg-white border border-[#E3E5EE] flex items-center justify-center text-[#85899A] group-hover:text-[#171923] group-hover:scale-105 transition-all"
+                    className="w-7 h-7 rounded-full bg-zywo-white border border-zywo-line flex items-center justify-center text-zywo-subtle group-hover:text-zywo-ink group-hover:scale-105 transition-all"
                     title="Enquire about similar work"
                   >
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -240,10 +231,10 @@ export default function WorkPage() {
         {/* 3. Partner Brands Strip */}
         <section className="glass-surface p-6 sm:p-8 space-y-4">
           <div className="text-center max-w-xl mx-auto">
-            <span className="text-[11px] font-semibold tracking-wider uppercase text-[#7699F8] block mb-1">
+            <span className="text-[11px] font-semibold tracking-wider uppercase text-zywo-blue block mb-1">
               PROVEN PARTNERSHIPS
             </span>
-            <h2 className="font-display font-extrabold text-xl text-[#171923]">
+            <h2 className="font-display font-extrabold text-xl text-zywo-ink">
               Trusted Across Retail, FMCG, Tech & Luxury
             </h2>
           </div>
@@ -261,7 +252,7 @@ export default function WorkPage() {
             ].map((partner, idx) => (
               <div
                 key={idx}
-                className="px-3.5 py-2 rounded-xl bg-white/80 border border-white/95 shadow-2xs text-xs font-semibold text-[#171923]"
+                className="px-3.5 py-2 rounded-xl bg-zywo-white/80 border border-zywo-white/95 shadow-2xs text-xs font-semibold text-zywo-ink"
               >
                 {partner}
               </div>
@@ -273,10 +264,10 @@ export default function WorkPage() {
         <section className="glass-card-lg p-6 sm:p-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#171923]">
+              <h3 className="font-display font-extrabold text-xl sm:text-2xl text-zywo-ink">
                 Want to build the next benchmark case study in your category?
               </h3>
-              <p className="text-xs sm:text-sm text-[#646778] leading-relaxed">
+              <p className="text-xs sm:text-sm text-zywo-copy leading-relaxed">
                 Let's explore your current performance metrics, identify market whitespace, and engineer a customized creative strategy.
               </p>
             </div>
@@ -284,7 +275,7 @@ export default function WorkPage() {
             <div className="shrink-0">
               <Link
                 href="/contact"
-                className="px-6 py-2.5 rounded-full bg-[#171923] hover:bg-[#2D3748] text-white text-xs font-semibold shadow-sm transition-all inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-full bg-zywo-ink hover:bg-zywo-inkHover text-zywo-white text-xs font-semibold shadow-sm transition-all inline-flex items-center gap-2"
               >
                 <span>Start Your Project</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

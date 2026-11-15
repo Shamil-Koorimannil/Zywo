@@ -1,11 +1,12 @@
 "use client";
 
+import { hubLocation } from "@/data/contact";
 import React from "react";
 import { ArrowDownRight, Sparkles } from "lucide-react";
 
 export default function BrandIntro() {
   return (
-    <section id="intro" className="relative py-28 md:py-40 bg-white text-zywo-navy overflow-hidden">
+    <section id="intro" className="relative py-28 md:py-40 bg-zywo-white text-zywo-navy overflow-hidden">
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-zywo-periwinkleLight/60 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
       <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-zywo-lavenderLight/80 rounded-full blur-3xl pointer-events-none translate-y-1/3" />
@@ -18,20 +19,20 @@ export default function BrandIntro() {
             <span>Strategy-First Advertising Agency</span>
           </div>
           <span className="text-xs font-sans font-medium uppercase tracking-widest text-zywo-muted hidden sm:inline-block">
-            Calicut & Malappuram, Kerala
+            {hubLocation}
           </span>
         </div>
 
-        {/* Oversized Expressive Editorial Statement */}
+        {/* Oversized Expressive Heading Statement in Changa Bold */}
         <div className="max-w-5xl">
-          <h1 className="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.05] tracking-tight text-zywo-navy">
-            Crafting <span className="font-editorial-italic font-normal text-zywo-periwinkle">distinctive</span> brands for the modern era.
+          <h1 className="font-heading font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.05] tracking-tight text-zywo-navy">
+            Crafting <span className="text-zywo-periwinkle">distinctive</span> brands for the modern era.
           </h1>
 
           <div className="mt-8 flex items-center gap-3">
-            <span className="font-editorial-italic text-2xl sm:text-3xl md:text-4xl text-zywo-navy">
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-zywo-navy">
               “Every Impression Matters.”
-            </span>
+            </h2>
           </div>
         </div>
 
@@ -76,7 +77,7 @@ export default function BrandIntro() {
               </p>
             </div>
 
-            <div className="col-span-2 p-6 rounded-2xl bg-white border border-zywo-navy/[0.08] shadow-sm flex items-center justify-between">
+            <div className="col-span-2 p-6 rounded-2xl bg-zywo-white border border-zywo-navy/[0.08] shadow-sm flex items-center justify-between">
               <div>
                 <span className="text-[11px] font-sans font-semibold uppercase tracking-widest text-zywo-muted block mb-1">
                   End-To-End Advertising Execution

@@ -1,74 +1,63 @@
-"use client";
-
-import React from "react";
-import { Check } from "lucide-react";
+import Image from "next/image";
+import FounderConnections from "./FounderConnections";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative py-28 md:py-36 bg-white text-zywo-navy border-t border-zywo-navy/[0.06]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Portrait & Direct Quote */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-3xl overflow-hidden bg-zywo-soft aspect-[4/5] border border-zywo-navy/[0.08] shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
-              <img
-                src="/images/team/rayan-hany.webp"
-                alt="Rayan Hany — Founder & Creative Director at Zywo"
-                className="w-full h-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-zywo-navy/90 via-zywo-navy/20 to-transparent flex flex-col justify-end p-8 text-white">
-                <blockquote className="font-editorial-italic text-lg sm:text-xl font-normal leading-relaxed mb-4 text-white/95">
-                  “Advertising without data is guesswork. Advertising without creative craft is invisible. We lead with strategy and execute with precision. Because Every Impression Matters.”
-                </blockquote>
-                <div className="text-xs font-sans font-medium uppercase tracking-wider text-zywo-powder">
-                  Rayan Hany — Founder & Creative Director
-                </div>
-              </div>
-            </div>
-          </div>
+    <section id="about" className="border-t border-zywo-line bg-zywo-canvas py-16 text-zywo-navy md:py-24">
+      <div className="page-shell">
+        <div className="relative isolate grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-zywo-periwinkleLight via-zywo-mist to-zywo-blueSoft lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative z-10 p-7 pb-0 sm:p-12 sm:pb-0 lg:pb-14">
+            <p className="font-display text-3xl font-extrabold tracking-tight">ZYWO</p>
+            <p className="mt-7 flex items-center gap-3 text-xs font-bold uppercase tracking-wide sm:text-sm">
+              Founder &amp; Agency Philosophy
+              <span className="h-px w-10 bg-zywo-muted sm:w-14" aria-hidden="true" />
+            </p>
 
-          {/* Right Column: Editorial Narrative & Values */}
-          <div className="lg:col-span-7">
-            <div className="pill-badge mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-zywo-periwinkle" />
-              <span>Agency Philosophy</span>
-            </div>
-
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-zywo-navy leading-tight mb-6">
-              We don’t just run ads. We engineer strategy-first advertising that scales.
+            <h2 className="mt-7 font-body text-[clamp(2.5rem,5vw,4.75rem)] font-extrabold leading-[1.02] tracking-tighter lg:w-[112%]">
+              Meet the <span className="text-zywo-action">Founder.</span>
             </h2>
-
-            <p className="text-zywo-slate text-base sm:text-lg font-sans font-light leading-relaxed mb-6">
-              Zywo is a strategy-first advertising agency. We believe the biggest failure in modern marketing is spending capital without an empirical strategy. We use data to build defensible strategies, and execute those strategies with arresting creative and disciplined media execution.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-zywo-slate sm:text-lg">
+              Founder &amp; CEO of Zywo, Fluxify &amp; Fluxiflow. Building at the intersection of creativity, technology, and business.
             </p>
 
-            <p className="text-zywo-body text-sm sm:text-base font-sans font-light leading-relaxed mb-10">
-              In 2024, our founder Rayan Hany observed ambitious brands wasting budgets on generic niche templates and disjointed tactics. Zywo was created to deliver an integrated model: lead with data diagnostics, formulate decisive advertising strategy, and execute across high-converting creative, paid media, and modern web platforms.
-            </p>
-
-            {/* Core Values Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 border-t border-zywo-navy/[0.08]">
-              <div className="p-6 rounded-2xl bg-[#f8fafc] border border-zywo-navy/[0.06]">
-                <h3 className="font-display font-bold text-lg text-zywo-navy mb-2 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-zywo-periwinkle" />
-                  Strategy-First & Data-Led
-                </h3>
-                <p className="text-zywo-body text-xs sm:text-sm font-sans font-light leading-relaxed">
-                  Every creative concept, ad script, and media dollar is guided by real consumer data, audience signals, and unit economics.
-                </p>
+            <dl className="mt-8 flex gap-6 sm:gap-10 lg:mt-16">
+              <div className="flex flex-col">
+                <dt className="text-sm text-zywo-slate">Founded</dt>
+                <dd className="order-first text-2xl font-bold sm:text-3xl">2025</dd>
               </div>
-
-              <div className="p-6 rounded-2xl bg-[#f8fafc] border border-zywo-navy/[0.06]">
-                <h3 className="font-display font-bold text-lg text-zywo-navy mb-2 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-zywo-periwinkle" />
-                  Hands-On Execution
-                </h3>
-                <p className="text-zywo-body text-xs sm:text-sm font-sans font-light leading-relaxed">
-                  Zero bureaucracy. Founders work directly with our strategy directors and creative leads from initial data audit to campaign scale.
-                </p>
+              <div className="flex flex-col border-l border-zywo-muted/60 pl-6 sm:pl-10">
+                <dt className="text-sm text-zywo-slate">Brands served</dt>
+                <dd className="order-first text-2xl font-bold sm:text-3xl">15+</dd>
               </div>
+            </dl>
+          </div>
+
+          <div className="relative mx-auto mt-4 aspect-[1.12] w-full max-w-2xl lg:mt-0 lg:aspect-auto lg:max-w-none">
+            <div aria-hidden="true" className="absolute -bottom-1/3 -right-1/2 size-[125%] rounded-full bg-zywo-periwinkle/20" />
+            <Image
+              src="/Team/Rayan%20Hany.jpg"
+              alt="Rayan Hany"
+              fill
+              sizes="(min-width: 1024px) 48vw, (min-width: 672px) 672px, 100vw"
+              className="object-cover object-top mix-blend-multiply"
+            />
+            <div className="absolute bottom-4 right-4 flex w-[min(19rem,calc(100%-2rem))] items-center justify-between gap-4 rounded-2xl border border-zywo-white/35 bg-zywo-navy/70 px-4 py-3 text-zywo-white backdrop-blur-sm sm:bottom-7 sm:right-7 sm:px-5">
+              <div>
+                <p className="text-lg font-bold sm:text-xl">Rayan Hany</p>
+                <p className="text-sm text-zywo-white/90">Founder, Zywo</p>
+              </div>
+              <FounderConnections />
             </div>
           </div>
+        </div>
+
+        <div className="mt-9 grid gap-5 sm:mt-12 sm:grid-cols-[10rem_1fr] sm:items-center sm:gap-10">
+          <p className="max-w-40 border-l-2 border-zywo-action pl-4 text-xs font-bold uppercase leading-relaxed tracking-widest sm:border-r sm:border-r-zywo-line sm:pr-5">
+            What drives Zywo
+          </p>
+          <p className="max-w-3xl text-3xl italic leading-tight tracking-tight [font-family:var(--font-editorial-serif)] sm:text-4xl lg:text-5xl">
+            Strategy, Creativity and Execution <span className="text-zywo-action">— Together.</span>
+          </p>
         </div>
       </div>
     </section>

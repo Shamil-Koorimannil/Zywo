@@ -1,22 +1,23 @@
 "use client";
 
+import { contactEmail, hubLocation } from "@/data/contact";
 import React from "react";
 import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView();
     }
   };
 
   return (
-    <footer className="relative bg-white text-zywo-navy border-t border-zywo-navy/[0.08] overflow-hidden pt-20 pb-12">
+    <footer className="relative bg-zywo-white text-zywo-navy border-t border-zywo-navy/[0.08] overflow-hidden pt-20 pb-12">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-zywo-navy/[0.08]">
           {/* Brand Column */}
@@ -24,14 +25,14 @@ export default function Footer() {
             <span className="font-display font-extrabold text-3xl tracking-tight text-zywo-navy uppercase block mb-3">
               ZYWO
             </span>
-            <div className="font-editorial-italic text-lg sm:text-xl text-zywo-periwinkle mb-6">
+            <div className="font-heading font-bold text-lg sm:text-xl text-zywo-periwinkle mb-6">
               “Every Impression Matters.”
             </div>
             <p className="text-zywo-body text-sm font-sans font-light leading-relaxed max-w-sm mb-6">
               A strategy-first advertising agency. We use data to build defensible strategies and execute them across high-impact creative, performance media, and scalable technology.
             </p>
             <div className="text-xs font-sans text-zywo-muted">
-              Calicut & Malappuram, Kerala, India
+              {hubLocation}
             </div>
           </div>
 
@@ -114,10 +115,10 @@ export default function Footer() {
             </span>
             <div className="space-y-3 text-xs font-sans">
               <a
-                href="mailto:hello@zywo.com"
+                href={`mailto:${contactEmail}`}
                 className="text-zywo-navy font-medium hover:text-zywo-periwinkle transition-colors block"
               >
-                hello@zywo.com
+                {contactEmail}
               </a>
               <a
                 href="https://wa.me/916282881159"

@@ -1,78 +1,101 @@
 "use client";
 
-import React from "react";
+import { useEffect, useRef } from "react";
+import { ChartNoAxesCombined, Compass, PenTool, Rocket } from "lucide-react";
 
 const steps = [
   {
-    number: "01",
-    title: "Data & Audit",
-    detail:
-      "Deep dive into consumer metrics, competitor positioning, search intent, and historical performance data to uncover your highest-leverage growth opportunities.",
+    title: "Read the data",
+    detail: "We look at customer behaviour, competitor activity, and past performance to see where the brand has room to grow.",
+    icon: ChartNoAxesCombined,
   },
   {
-    number: "02",
-    title: "Strategy Formulation",
-    detail:
-      "Architecting full-funnel campaign frameworks, channel budget models, defensible market positioning, and messaging hierarchies that anchor all creative.",
+    title: "Set the strategy",
+    detail: "We decide who to reach, what the brand should stand for, and which message to lead with. Then we agree on how to measure success.",
+    icon: Compass,
   },
   {
-    number: "03",
-    title: "Creative Production",
-    detail:
-      "Translating the strategic blueprint into high-converting commercial video, generative AI ad variations, distinctive visual systems, and persuasive copywriting.",
+    title: "Define the visual guidelines",
+    detail: "We translate the strategy into clear rules for colour, type, imagery, and layout so the brand is recognisable across formats.",
+    icon: PenTool,
   },
   {
-    number: "04",
-    title: "Omnichannel Execution",
-    detail:
-      "Deploying campaigns across Meta, Google, TikTok, YouTube, and custom Next.js platforms with algorithmic targeting and disciplined media spend.",
-  },
-  {
-    number: "05",
-    title: "Data Optimization & Scale",
-    detail:
-      "Continuous attribution tracking, conversion rate optimization, rapid creative refreshes, and aggressive ROAS scaling for sustained category leadership.",
+    title: "Execute and measure",
+    detail: "We apply the guidelines to the work, launch it, and check the results against the goals we set. That tells us what to keep and what to refine.",
+    icon: Rocket,
   },
 ];
 
-export default function ZywoApproach() {
-  return (
-    <section id="approach" className="relative py-28 md:py-36 bg-[#f8fafc] text-zywo-navy border-t border-zywo-navy/[0.06]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="pill-badge mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-zywo-periwinkle" />
-            <span>Data-Led Methodology</span>
-          </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight text-zywo-navy uppercase mb-4">
-            THE ZYWO APPROACH
-          </h2>
-          <p className="text-zywo-body text-base sm:text-lg font-sans font-light leading-relaxed">
-            A rigorous 5-stage framework: using data to engineer bulletproof strategies, translating them into arresting creative, and executing with relentless precision.
-          </p>
-        </div>
+export default function ZywoApproach({ standalone = false }: { standalone?: boolean }) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+  const Heading = standalone ? "h1" : "h2";
+  const StepHeading = standalone ? "h2" : "h3";
 
-        {/* 5-Stage Stepper Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-          {steps.map((step) => (
-            <div
-              key={step.number}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-zywo-navy/[0.06] shadow-sm hover:border-zywo-periwinkle/40 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                <span className="font-display font-extrabold text-2xl text-zywo-periwinkle block mb-6">
-                  {step.number}
+  useEffect(() => {
+    const list = listRef.current;
+    const rail = railRef.current;
+    const last = list?.lastElementChild;
+    if (!list || !rail || !last) return;
+    let frame = 0;
+
+    function update() {
+      if (!list || !rail || !last) return;
+      frame = 0;
+      const start = list.getBoundingClientRect().top + 24;
+      const length = Math.max(0, last.getBoundingClientRect().top + 24 - start);
+      const progress = length ? Math.min(1, Math.max(0, (window.innerHeight * 0.62 - start) / length)) : 0;
+      rail.style.height = `${length}px`;
+      rail.style.setProperty("--approach-progress", String(progress));
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    const observer = new ResizeObserver(schedule);
+    observer.observe(list);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  return (
+    <section id="approach" aria-labelledby="approach-title" className={`border-y border-zywo-line bg-zywo-light text-zywo-navy ${standalone ? "pb-16 pt-28 sm:pt-36" : "py-16 lg:py-24"}`}>
+      <div className="page-shell grid gap-9 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-16">
+        <header className="lg:sticky lg:top-28">
+          <Heading id="approach-title" className="max-w-lg text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            The Zywo Approach
+          </Heading>
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-zywo-body sm:text-lg">
+            We start with data, use it to set the strategy, and turn that strategy into visual guidelines that guide the work.
+          </p>
+        </header>
+
+        <div className="relative">
+          <div ref={railRef} aria-hidden="true" className="pointer-events-none absolute left-[23px] top-6 w-0.5 bg-zywo-line">
+            <div className="h-full origin-top bg-zywo-action [transform:scaleY(var(--approach-progress,0))] motion-reduce:transform-none" />
+          </div>
+
+          <ol ref={listRef} className="relative space-y-4">
+            {steps.map(({ title, detail, icon: Icon }) => (
+              <li key={title} className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-3 sm:gap-5">
+                <span aria-hidden="true" className="grid size-12 place-items-center rounded-full border border-zywo-action/25 bg-zywo-blueTint text-zywo-action">
+                  <Icon className="size-5" />
                 </span>
-                <h3 className="font-display font-bold text-xl text-zywo-navy mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-zywo-body text-xs sm:text-sm font-sans font-light leading-relaxed">
-                  {step.detail}
-                </p>
-              </div>
-            </div>
-          ))}
+                <div className="motion-surface rounded-2xl border border-zywo-line bg-zywo-white px-4 py-3.5 sm:px-5 sm:py-4">
+                  <StepHeading className="text-xl leading-tight">{title}</StepHeading>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zywo-body">{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

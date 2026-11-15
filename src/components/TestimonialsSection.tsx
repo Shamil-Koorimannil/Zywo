@@ -50,7 +50,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="relative py-28 md:py-36 bg-white text-zywo-navy border-t border-zywo-navy/[0.06]">
+    <section className="relative py-28 md:py-36 bg-zywo-white text-zywo-navy border-t border-zywo-navy/[0.06]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="max-w-3xl mb-16">
           <div className="pill-badge mb-3">
@@ -70,7 +70,7 @@ export default function TestimonialsSection() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-[#f8fafc] border border-zywo-navy/[0.06] shadow-sm hover:shadow-[0_8px_30px_rgba(142,166,214,0.08)] transition-all duration-300 flex flex-col justify-between"
+              className="p-8 rounded-3xl bg-zywo-light border border-zywo-navy/[0.06] shadow-sm hover:shadow-[0_8px_30px_rgb(var(--color-periwinkle)_/_0.08)] transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <Quote className="w-6 h-6 text-zywo-periwinkle/60 mb-4" />

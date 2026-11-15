@@ -1,8 +1,16 @@
 "use client";
 
-import React from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play, Plus, ShieldCheck } from "lucide-react";
 
-const clientLogos = [
+const HIGHLIGHT_INTERVAL = 800;
+
+interface ClientLogo {
+  name: string;
+  src: string;
+}
+
+const clientLogos: ClientLogo[] = [
   { name: "Indomie", src: "/images/clients/LOGO_INDOMIE.svg" },
   { name: "Mouzy", src: "/images/clients/Mouzy logo Yellow.svg" },
   { name: "Coolcane", src: "/images/clients/Coolcane logo.svg" },
@@ -25,34 +33,121 @@ const clientLogos = [
 ];
 
 export default function ClientMarquee() {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || paused) return;
+
+    const tiles = Array.from(grid.querySelectorAll<HTMLElement>("[data-client-logo]"));
+    const visible = new Set<Element>();
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let index = -1;
+    let active: HTMLElement | undefined;
+    let hovered: Element | null = null;
+    let timer: number | undefined;
+
+    function highlight(tile?: HTMLElement) {
+      if (active === tile) return;
+      active?.removeAttribute("data-highlighted");
+      active = tile;
+      active?.setAttribute("data-highlighted", "");
+    }
+
+    function advance() {
+      for (let offset = 1; offset <= tiles.length; offset++) {
+        const next = (index + offset) % tiles.length;
+        if (visible.has(tiles[next])) {
+          index = next;
+          highlight(tiles[index]);
+          break;
+        }
+      }
+    }
+
+    function sync() {
+      if (document.hidden || motion.matches || hovered || !visible.size) {
+        window.clearInterval(timer);
+        timer = undefined;
+        highlight();
+        return;
+      }
+      if (!active || !visible.has(active)) advance();
+      if (timer === undefined) timer = window.setInterval(advance, HIGHLIGHT_INTERVAL);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.5) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      sync();
+    }, { threshold: 0.5 });
+    tiles.forEach((tile) => observer.observe(tile));
+
+    function trackHover(event: PointerEvent) {
+      if (event.pointerType !== "mouse") return;
+      const target = event.type === "pointerout" ? event.relatedTarget : event.target;
+      const tile = target instanceof Element ? target.closest("[data-client-logo]") : null;
+      hovered = grid?.contains(tile) ? tile : null;
+      sync();
+    }
+
+    grid.addEventListener("pointerover", trackHover);
+    grid.addEventListener("pointerout", trackHover);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+      highlight();
+      grid.removeEventListener("pointerover", trackHover);
+      grid.removeEventListener("pointerout", trackHover);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+    };
+  }, [paused]);
+
   return (
-    <section className="py-20 bg-[#f8fafc] border-t border-zywo-navy/[0.06] overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-10 text-center">
-        <span className="text-xs font-sans font-semibold uppercase tracking-widest text-zywo-muted block mb-2">
-          Trust & Proven Collaboration
-        </span>
-        <h3 className="font-display font-bold text-xl sm:text-2xl text-zywo-navy">
-          Trusted by Industry Pioneers Across India & the GCC
-        </h3>
+    <section id="clients" className="relative py-20 md:py-28 bg-zywo-mist text-zywo-navy overflow-hidden select-none">
+
+      {/* Section Header */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mb-12 sm:mb-16 text-center relative z-10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zywo-white/80 backdrop-blur-md border border-zywo-mistLine text-xs font-semibold text-zywo-action shadow-[0_2px_8px_rgb(var(--color-action)_/_0.06)] mb-4">
+          <ShieldCheck className="w-3.5 h-3.5 text-zywo-action" />
+          <span className="font-sans">Trust & Proven Collaboration</span>
+        </div>
+
+        <h2 className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-zywo-navy tracking-tight">
+          Trusted By <span className="text-zywo-action">Brands</span> Across India &amp; GCC
+        </h2>
+
+        <p className="font-body text-zywo-muted text-xs sm:text-sm md:text-base max-w-2xl mx-auto mt-3 font-normal leading-relaxed">
+          Every impression matters. We partner with regional market leaders, retail authorities, and ambitious brands to engineer high-velocity category dominance.
+        </p>
       </div>
 
-      {/* Infinite Client Logo Marquee Strip */}
-      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-        <div className="flex w-max items-center gap-14 py-4 animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
-          {[...clientLogos, ...clientLogos].map((client, index) => (
-            <div
-              key={`${client.name}-${index}`}
-              className="flex items-center justify-center h-12 w-32 shrink-0 opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300"
-            >
-              <img
-                src={client.src}
-                alt={client.name}
-                className="max-h-8 max-w-full object-contain"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
+      <div ref={gridRef} className="page-shell grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 sm:gap-6">
+        {clientLogos.map(({ name, src }) => (
+          <div key={name} data-client-logo className="client-logo flex h-28 items-center justify-center rounded-2xl border border-zywo-mistLine bg-zywo-white px-4 py-5 sm:h-32 sm:px-6">
+            <img src={src} alt={name} loading="lazy" className="h-14 w-full object-contain sm:h-16" />
+          </div>
+        ))}
+        <a href="#contact" className="flex h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-zywo-action/50 bg-zywo-white p-4 text-center font-heading font-bold text-zywo-navy transition-colors hover:bg-zywo-blueTint sm:h-32">
+          <Plus className="size-5 text-zywo-action" aria-hidden="true" />
+          Start a project
+        </a>
+      </div>
+      <div className="page-shell mt-5 flex justify-end motion-reduce:hidden">
+        <button
+          type="button"
+          onClick={() => setPaused((value) => !value)}
+          className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-zywo-body hover:bg-zywo-blueTint"
+        >
+          {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
+          {paused ? "Resume logo highlights" : "Pause logo highlights"}
+        </button>
       </div>
     </section>
   );
