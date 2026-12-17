@@ -6,7 +6,7 @@ import { Lockup } from "@/components/Logo";
 import { contactEmail, enquiryServices, whatsapp } from "@/data/contact";
 
 const OTHER = "Other";
-const chip = "inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-[15px] font-medium leading-5 transition-colors duration-200";
+const chip = "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium leading-5 transition-colors duration-200 sm:px-4 sm:py-2.5 sm:text-[15px]";
 /* Inputs written straight onto the paper: an underline instead of a box. */
 const line = "block w-full border-0 border-b border-dashed border-indigo-40 bg-transparent px-0 py-2 text-base text-ink outline-none transition-colors placeholder:text-[#8a90b8] focus:border-solid focus:border-indigo aria-[invalid=true]:border-danger";
 const label = "font-accent text-xs font-bold uppercase tracking-[0.14em] text-indigo-60";
@@ -69,7 +69,7 @@ export default function ContactForm() {
     <form onSubmit={submit} onInput={(e) => { const n = (e.target as HTMLInputElement).name; if (errors[n] && (e.target as HTMLInputElement).value.trim()) setErrors(({ [n]: _, ...rest }) => rest); }} noValidate aria-label="Quote request">
       {/* The paper */}
       <div className="relative">
-        <div className="relative rounded-t-sm bg-white px-6 pb-8 pt-7 shadow-[0_30px_60px_-24px_rgba(42,50,118,0.35),0_2px_6px_rgba(42,50,118,0.06)] md:px-10 md:pb-10 md:pt-9">
+        <div className="relative rounded-t-sm bg-white px-5 pb-8 pt-7 shadow-[0_30px_60px_-24px_rgba(42,50,118,0.35),0_2px_6px_rgba(42,50,118,0.06)] md:px-10 md:pb-10 md:pt-9">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-indigo pb-5">
             <div>
               <Lockup className="h-6 w-auto text-indigo" />
@@ -123,7 +123,7 @@ export default function ContactForm() {
               </ol>
             )}
             {available.length > 0 && (
-              <div className="mt-5 rounded-lg bg-soft p-4 md:p-5">
+              <div className="mt-5 rounded-lg bg-soft p-3 sm:p-4 md:p-5">
                 <p id="add-services" className="mb-3 text-sm font-medium text-indigo">{items.length ? "Add another service" : "Tap to add a service"}</p>
                 <div role="group" aria-labelledby="add-services" className="flex flex-wrap gap-2">
                   {available.map((s) => (

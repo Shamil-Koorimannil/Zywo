@@ -34,7 +34,7 @@ export default function CareersPage() {
 
         <section className="shell band" aria-labelledby="made-title">
           <SectionHeader id="made-title" eyebrow="What you’d make" title="Work that leaves" accent="the screen." aside="A few things the team made recently, from Kerala for brands across India and the GCC." />
-          <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+          <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
             {made.map(([slug, n, alt], i) => (
               <li key={slug} data-reveal style={delay(i * 70)} className={`w-[62vw] shrink-0 snap-start sm:w-[40vw] md:w-auto ${i % 2 ? "md:mt-12" : ""}`}>
                 <figure>

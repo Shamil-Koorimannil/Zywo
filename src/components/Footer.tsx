@@ -28,14 +28,14 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
               <p className="mt-1 text-sm text-muted">{hours}</p>
             </div>
             <nav aria-label="Footer">
-              <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
-                {links.map(([href, label]) => <li key={href}><Link href={href} className="text-[15px] font-medium text-indigo hover:text-indigo-60">{label}</Link></li>)}
+              <ul className="-my-2 grid grid-cols-2 gap-x-6">
+                {links.map(([href, label]) => <li key={href}><Link href={href} className="inline-block py-2 text-[15px] font-medium text-indigo hover:text-indigo-60">{label}</Link></li>)}
               </ul>
             </nav>
-            <ul className="grid content-start gap-3 text-[15px] font-medium text-indigo md:justify-self-end">
-              <li><a href={`mailto:${contactEmail}`} className="hover:text-indigo-60">{contactEmail}</a></li>
-              <li><a href={phoneHref} className="hover:text-indigo-60">{phone}</a></li>
-              <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-indigo-60">WhatsApp</a></li>
+            <ul className="-my-2 grid content-start text-[15px] font-medium text-indigo md:justify-self-end">
+              <li><a href={`mailto:${contactEmail}`} className="inline-block py-2 hover:text-indigo-60">{contactEmail}</a></li>
+              <li><a href={phoneHref} className="inline-block py-2 hover:text-indigo-60">{phone}</a></li>
+              <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-indigo-60">WhatsApp</a></li>
             </ul>
           </div>
           <p className="mt-12 text-xs text-muted">© {new Date().getFullYear()} Zywo. All rights reserved.</p>

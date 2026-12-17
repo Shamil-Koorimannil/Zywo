@@ -15,9 +15,9 @@ export default function Clients() {
         </button>
       </div>
       <div className={`marquee-wrap overflow-hidden motion-reduce:overflow-x-auto ${paused ? "paused" : ""}`}>
-        <div className="marquee flex w-max">
+        <div className="marquee flex w-max motion-reduce:px-5 md:motion-reduce:px-10">
           {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex items-center gap-16 pr-16 md:gap-24 md:pr-24">
+            <ul key={copy} aria-hidden={copy === 1} className={`flex items-center gap-16 pr-16 md:gap-24 md:pr-24 ${copy ? "motion-reduce:hidden" : ""}`}>
               {clients.map(([id, name, w, h]) => (
                 <li key={id} className="shrink-0"><img src={`/clients/${id}.webp`} alt={copy ? "" : name} width={w} height={h} loading="lazy" decoding="async" className="h-auto max-h-[68px] w-auto max-w-[150px] object-contain" /></li>
               ))}

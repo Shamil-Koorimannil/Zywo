@@ -22,7 +22,7 @@ function Card({ t }: { t: T }) {
         <ClientPhoto photo={t.photo} logo={t.logo} size={44} />
         <span className="min-w-0 flex-1 text-[15px] leading-5">
           <span className="block font-medium text-white">{t.name}</span>
-          <span className="block truncate text-sm text-peri-60">{t.role}</span>
+          <span className="line-clamp-2 block text-sm text-peri-60">{t.role}</span>
         </span>
         <span className="grid h-10 w-14 shrink-0 place-items-center rounded-md bg-white p-1.5">
           <img src={`/clients/${t.logo}.webp`} alt="" loading="lazy" className="h-auto max-h-7 w-auto max-w-[44px] object-contain" />
@@ -35,7 +35,7 @@ function Card({ t }: { t: T }) {
 function Row({ items, reverse, label }: { items: T[]; reverse?: boolean; label: string }) {
   return (
     <div className="marquee-wrap overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]">
-      <div className={`marquee flex w-max ${reverse ? "[animation-direction:reverse]" : ""}`} style={{ animationDuration: "110s" }}>
+      <div className={`marquee flex w-max motion-reduce:px-5 md:motion-reduce:px-10 ${reverse ? "[animation-direction:reverse]" : ""}`} style={{ animationDuration: "110s" }}>
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1 || undefined} aria-label={copy ? undefined : label} className={`flex gap-4 pr-4 md:gap-5 md:pr-5 ${copy ? "motion-reduce:hidden" : ""}`}>
             {items.map((t) => <li key={t.name} className="shrink-0"><Card t={t} /></li>)}

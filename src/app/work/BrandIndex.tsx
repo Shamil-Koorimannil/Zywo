@@ -44,7 +44,7 @@ export default function BrandIndex({ brands }: { brands: Brand[] }) {
               </Link>
 
               {/* Phones and tablets: the brand's work as a swipeable strip under its name. */}
-              <ul aria-label={`Work for ${brand.client}`} className="-mx-5 mb-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 [scrollbar-width:none] md:-mx-10 md:px-10 lg:hidden [&::-webkit-scrollbar]:hidden">
+              <ul aria-label={`Work for ${brand.client}`} className="-mx-5 mb-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 md:scroll-px-10 [scrollbar-width:none] md:-mx-10 md:px-10 lg:hidden [&::-webkit-scrollbar]:hidden">
                 {brand.images.slice(0, 4).map((im, n) => (
                   <li key={im.alt} className="w-[44vw] shrink-0 snap-start overflow-hidden rounded-md sm:w-[30vw]">
                     <Link href={`/work/${brand.slug}`} tabIndex={-1}>
