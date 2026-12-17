@@ -33,3 +33,4 @@ yarn-error.log*
 
 # Root duplicate animation folder (served via public/Zywo animation)
 /Zywo animation/
+.env*

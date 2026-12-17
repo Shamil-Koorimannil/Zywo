@@ -1,49 +1,32 @@
-import type { Metadata } from "next";
-import SiteMotion from "@/components/SiteMotion";
+import type { Metadata, Viewport } from "next";
+import { Changa, Roboto, Zain } from "next/font/google";
+import Motion from "@/components/Motion";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Zywo — Strategy-First Advertising Agency | Every Impression Matters",
-  description:
-    "Zywo is a strategy-first advertising agency. We use data to build defensible strategies and execute those strategies across high-impact commercial creative, performance media, and scalable digital platforms.",
-  keywords: [
-    "Zywo",
-    "Strategy-First Advertising Agency",
-    "Advertising Agency",
-    "Data-Driven Strategy",
-    "Commercial Video Production",
-    "Performance Marketing",
-    "Paid Media",
-    "Branding",
-    "Web Development",
-    "Every Impression Matters",
-    "Kerala",
-    "Perintalmanna",
-  ],
-  authors: [{ name: "Zywo" }],
-  openGraph: {
-    title: "Zywo — Every Impression Matters",
-    description: "In design, the first impression is the entire narrative.",
-    type: "website",
-    siteName: "Zywo",
-  },
-};
+const changa = Changa({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-changa", display: "swap" });
+const roboto = Roboto({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-roboto", display: "swap" });
+const zain = Zain({ subsets: ["latin"], weight: ["300", "700"], variable: "--font-zain", display: "swap" });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const description = "Zywo is a strategy-first advertising agency in Kerala. Brand identity, campaigns, film and websites for brands across India and the GCC.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://zywo.in"),
+  title: { default: "Zywo | Every impression matters", template: "%s | Zywo" },
+  description,
+  openGraph: { title: "Zywo | Every impression matters", description, type: "website", siteName: "Zywo" },
+};
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="icon" type="image/svg+xml" href="/images/zywo-favicon.svg" />
-      </head>
-      <body className="bg-zywo-white text-zywo-navy antialiased selection:bg-zywo-powder selection:text-zywo-navy">
+    <html lang="en" suppressHydrationWarning className={`${changa.variable} ${roboto.variable} ${zain.variable}`}>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <a href="#main" className="btn btn-primary fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0">Skip to content</a>
+        <Nav />
         {children}
-        <SiteMotion />
+        <Motion />
       </body>
     </html>
   );

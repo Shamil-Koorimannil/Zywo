@@ -1,46 +1,36 @@
-import Navbar from "@/components/Navbar";
-import UnifiedScrollExperience from "@/components/UnifiedScrollExperience";
-import BrandIntro from "@/components/BrandIntro";
-import SelectedWork from "@/components/SelectedWork";
-import ServicePackages from "@/components/ServicePackages";
-import ZywoApproach from "@/components/ZywoApproach";
-import AboutSection from "@/components/AboutSection";
-import TeamSection from "@/components/TeamSection";
-import ClientMarquee from "@/components/ClientMarquee";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import ContactSection from "@/components/ContactSection";
+import Clients from "@/components/Clients";
+import FeaturedWork from "@/components/FeaturedWork";
 import Footer from "@/components/Footer";
+import Packages from "@/components/Packages";
+import ServiceCards from "@/components/ServiceCards";
+import Stage from "@/components/stage/Stage";
+import Statement from "@/components/Statement";
+import Steps from "@/components/Steps";
+import Team from "@/components/Team";
+import Testimonials from "@/components/Testimonials";
+import { SectionHeader } from "@/components/ui";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-zywo-white text-zywo-navy">
-      <Navbar />
-
-      <UnifiedScrollExperience />
-
-      <BrandIntro />
-
-      <SelectedWork />
-
-      <div className="bg-zywo-mist py-14 md:py-20">
-        <div className="page-shell">
-          <ServicePackages overview />
-        </div>
-      </div>
-
-      <ZywoApproach />
-
-      <AboutSection />
-
-      <TeamSection />
-
-      <ClientMarquee />
-
-      <TestimonialsSection />
-
-      <ContactSection />
-
+    <>
+      <main id="main">
+        <Stage />
+        <Statement />
+        <FeaturedWork />
+        <ServiceCards />
+        <Clients />
+        <section id="approach" className="shell band">
+          <SectionHeader eyebrow="Approach" title="From data" accent="to remembered." aside="Four steps, always in this order." />
+          <Steps />
+        </section>
+        <section id="packages" className="shell pb-16 md:pb-24">
+          <SectionHeader eyebrow="Partnerships" title="Pick a starting point," accent="grow from there." />
+          <Packages />
+        </section>
+        <Testimonials />
+        <Team />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

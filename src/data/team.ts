@@ -59,5 +59,5 @@ export const teamProfiles = teamMembers.filter(
 );
 
 export function teamPortrait(photo: string) {
-  return `/images/team/portrait-${photo}.webp`;
+  return `/crew/${photo}.webp`;
 }

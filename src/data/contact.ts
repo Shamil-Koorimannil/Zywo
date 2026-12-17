@@ -1,6 +1,10 @@
 export const contactEmail = "contact@zywo.in";
+export const phone = "+91 62828 81159";
+export const phoneHref = "tel:+916282881159";
+export const whatsapp = "https://wa.me/916282881159";
 export const hubCity = "Perintalmanna";
 export const hubLocation = `${hubCity}, Kerala, India`;
+export const hours = "Monday to Saturday, 9:30 AM to 6:30 PM IST";
 
 export const enquiryServices = [
   "Branding",
@@ -13,3 +17,4 @@ export const enquiryServices = [
   "Ad Film Production",
   "Campaign",
 ];
+
