@@ -98,8 +98,9 @@ export default function Stage() {
   return (
     <>
       <section ref={section} aria-label="Introduction" className="relative h-[560svh] motion-reduce:h-auto">
-        <div className="sticky top-0 h-[100svh] p-2 md:p-3">
-          <div className="relative h-full overflow-hidden rounded-xl bg-strong">
+        {/* Pinned scene: always the full visible screen (follows the phone's address bar), edge to edge on phones. */}
+        <div className="stage-pin sticky top-0 md:p-3">
+          <div className="relative h-full overflow-hidden bg-strong md:rounded-xl">
             {failed && <Orb className="absolute right-[4%] top-[14%] w-[70vw] max-w-[620px] md:top-1/4" />}
             <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0 transition-opacity duration-700" />
 
