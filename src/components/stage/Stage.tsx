@@ -99,7 +99,7 @@ export default function Stage() {
     <>
       <section ref={section} aria-label="Introduction" className="relative h-[560svh] motion-reduce:h-auto">
         {/* Pinned scene, edge to edge on phones. It is as tall as the screen with the address bar hidden (lvh), so no gap
-            can open while the bar slides away; the text sits in a box the size of the screen with the bar shown (svh). */}
+            can open while the bar slides away; the text sits in a box the size of what is visible right now (dvh), so the progress line stays on the bottom edge. */}
         <div className="stage-pin sticky top-0 md:p-3">
           <div className="relative h-full overflow-hidden bg-strong md:rounded-xl">
             {failed && <Orb className="absolute right-[4%] top-[14%] w-[70vw] max-w-[620px] md:top-1/4" />}
@@ -107,7 +107,7 @@ export default function Stage() {
 
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-peri-60 via-peri-60/80 to-transparent wide:hidden" />
 
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] md:h-full">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] supports-[height:100dvh]:h-[100dvh] md:h-full md:supports-[height:100dvh]:h-full">
             <div ref={hero} className="pointer-events-none absolute inset-x-0 bottom-20 px-5 wide:bottom-auto wide:top-[21%] short:!top-20 md:px-8 xl:px-14">
               <h1 className="display-xl hero-lines">
                 <span className="line"><span>Every</span></span>{" "}
