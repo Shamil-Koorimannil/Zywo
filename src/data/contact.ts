@@ -5,7 +5,7 @@ export const careersEmail = "hr.zywo.in@gmail.com";
  * Google Apps Script web app that adds each form to the Google Sheet (tabs "Sales" and "HR").
  * Setup: google-sheet/README.md. Leave empty to skip saving.
  */
-export const sheetUrl = "";
+export const sheetUrl = "https://script.google.com/macros/s/AKfycbzzTLiTUMNUpuM9J9AptWOY0PW-Qz5IuBcRRRF7xOIm4Bhpp-LDSf8cK6XqIngmgm8/exec";
 export const phone = "+91 62828 81159";
 export const phoneHref = "tel:+916282881159";
 export const whatsapp = "https://wa.me/916282881159";
