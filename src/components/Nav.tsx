@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { contactEmail } from "@/data/contact";
 import { Lockup } from "./Logo";
+import Socials from "./Socials";
 
 const links = [["/work", "Work"], ["/services", "Services"], ["/approach", "Approach"], ["/about", "About"], ["/careers", "Careers"]];
 
@@ -58,13 +60,42 @@ export default function Nav() {
         </div>
       </header>
 
-      <div id="menu" hidden={!open} className="fixed inset-0 z-40 overflow-y-auto bg-soft px-6 pb-8 pt-28 lg:hidden">
-        <nav aria-label="Menu" className="grid">
-          {[["/", "Home"], ...links].map(([href, label]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={href === "/" ? (pathname === "/" ? "page" : undefined) : current(href)} className="border-b border-hairline py-3 font-head text-[2.25rem] font-bold leading-tight text-indigo aria-[current=page]:text-peri">{label}</Link>
-          ))}
-        </nav>
-        <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-primary mt-8 w-full">Start a project <ArrowRight aria-hidden="true" className="size-[18px]" strokeWidth={1.75} /></Link>
+      {/* Mobile menu: an indigo sheet that opens as a circle from the Explore button, links rise in one by one. */}
+      <div id="menu" inert={!open} aria-hidden={!open}
+        className={`fixed inset-0 z-40 overflow-y-auto bg-indigo text-white transition-[clip-path,visibility] duration-700 ease-[cubic-bezier(0.7,0,0.2,1)] motion-reduce:transition-none lg:hidden ${open ? "visible [clip-path:circle(150%_at_calc(100%-3.5rem)_2.75rem)]" : "invisible [clip-path:circle(0%_at_calc(100%-3.5rem)_2.75rem)]"}`}>
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-24 size-72 rounded-full bg-peri/40 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-20 bottom-10 size-64 rounded-full bg-indigo-60/60 blur-3xl" />
+        <div className="relative flex min-h-full flex-col px-6 pb-8 pt-24">
+          <nav aria-label="Menu">
+            <ol className="grid">
+              {[["/", "Home"], ...links, ["/contact", "Contact"]].map(([href, label], i) => {
+                const here = href === "/" ? (pathname === "/" ? "page" : undefined) : current(href);
+                return (
+                  <li key={href} style={{ transitionDelay: open ? `${150 + i * 50}ms` : "0ms" }}
+                    className={`border-b border-white/10 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+                    <Link href={href} onClick={() => setOpen(false)} aria-current={here}
+                      className="group flex items-center gap-4 py-2.5 aria-[current=page]:text-peri-60">
+                      <span aria-hidden="true" className="w-6 font-accent text-xs font-bold text-peri-60">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="flex-1 font-head text-[2.1rem] font-bold leading-tight text-white transition-transform duration-300 group-hover:translate-x-1.5 group-aria-[current=page]:text-peri-60">{label}</span>
+                      {here ? (
+                        <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-peri-60">You’re here</span>
+                      ) : (
+                        <ArrowUpRight aria-hidden="true" className="size-5 text-white/40 transition-all duration-300 group-hover:rotate-45 group-hover:text-white" strokeWidth={1.75} />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <div style={{ transitionDelay: open ? "500ms" : "0ms" }}
+            className={`mt-auto pt-10 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none ${open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
+            <p className="font-accent text-xs font-bold uppercase tracking-[0.14em] text-peri-60">Say hello</p>
+            <a href={`mailto:${contactEmail}`} className="mt-2 inline-block font-head text-xl font-semibold text-white underline decoration-white/30 underline-offset-4">{contactEmail}</a>
+            <Socials tone="dark" className="mt-5" />
+          </div>
+        </div>
       </div>
     </>
   );

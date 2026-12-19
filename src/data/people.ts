@@ -2,7 +2,7 @@
 export const testimonials: { quote: string; name: string; role: string; photo?: string; logo: string }[] = [
   { quote: "The designs and concepts are consistently impressive. Zywo brings fresh ideas that align perfectly with our brand vision across all outlets.", name: "Ashar Mouzy", role: "Founder, Mouzy Avil Milk", photo: "ashar-mouzy", logo: "mouzy" },
   { quote: "They handle every task with seriousness and professionalism. Working with this digital agency is smooth, efficient, and truly hassle-free.", name: "Shayban", role: "Co-Founder, Coolcane", photo: "shayban", logo: "coolcane" },
-  { quote: "Our social media finally has direction and consistency. Zywo made our content intentional, resulting in steady and visible business growth.", name: "Ubais", role: "Director, Lamar Tiles", photo: "ubais", logo: "lamar" },
+  { quote: "Our page finally feels like one brand. Clear, consistent and easy to work with.", name: "Ubais", role: "Director, Lamar Tiles", photo: "ubais", logo: "lamar" },
   { quote: "A very cooperative and supportive team throughout the process. Thanks to Zywo, our brand page has become significantly more active and engaging.", name: "Saima Nadeem", role: "Founder, Edhwi", photo: "saima-nadeem", logo: "edhwi" },
   { quote: "A team of highly visionary individuals with strong creative potential. Their approach reflects both innovation and long-term strategic thinking.", name: "Nadeem Safran", role: "Founder, Karikku", photo: "nadeem-safran", logo: "karikku" },
   { quote: "They understood our vision and translated it into a complete brand system. Structured, memorable, and scalable design from start to finish.", name: "Yasin Salim", role: "Founder, Y69", photo: "yasin", logo: "y69" },

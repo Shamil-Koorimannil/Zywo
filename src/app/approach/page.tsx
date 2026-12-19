@@ -11,7 +11,7 @@ export default function ApproachPage() {
   return (
     <>
       <main id="main">
-        <PageHero eyebrow="Approach" title="Think first," accent="then make." art={<Ribbon className="w-full max-md:w-64" />}>
+        <PageHero eyebrow="Approach" title="Think first," accent="then make." art={<Ribbon className="w-full max-md:-mx-5 max-md:w-[calc(100%+2.5rem)] max-md:max-w-none" />}>
           We start with data, use it to set the strategy, and turn that strategy into work you can measure.
         </PageHero>
         <ol className="shell band">

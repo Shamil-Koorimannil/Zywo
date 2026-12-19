@@ -6,7 +6,7 @@ export default function Team() {
   const unseen = teamMembers.filter((m) => !m.photo).map((m) => m.name);
   return (
     <section id="team" className="shell band">
-      <SectionHeader eyebrow="Team" title="Small team," accent="every craft." aside="Strategists, designers, filmmakers and engineers on one team. You talk to the people doing the work." />
+      <SectionHeader eyebrow="Team" title="The people" accent="behind the work." aside="Strategists, designers, filmmakers and engineers on one team. You talk to the people doing the work." />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {teamMembers.filter((m) => m.photo && m.slug).map((m) => (
           <li key={m.slug} data-reveal>

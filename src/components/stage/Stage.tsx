@@ -6,7 +6,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { Orb } from "@/components/Glass";
 
 const beats = [
-  { from: 0.29, to: 0.46, title: "It becomes work", accent: "people remember.", body: "Brand, packaging and campaigns for food, retail and education. Every piece you see here is ours." },
+  { from: 0.29, to: 0.46, title: "Great design", accent: "blooms in the mind.", body: "Every brand, pack and campaign starts as a thought about the people it is for. Every piece you see here is ours." },
   { from: 0.59, to: 0.72, title: "It moves", accent: "through every screen.", body: "Ad films, AI ads, reels and motion, made by one team from first idea to final cut." },
   { from: 0.86, to: 1.2, title: "It stands on systems", accent: "built to grow.", body: "Websites, stores, ads and data, stacked so each one makes the next work harder." },
 ];
@@ -111,7 +111,7 @@ export default function Stage() {
                 <span className="line"><span>impression</span></span>{" "}
                 <span className="line"><span className="text-peri tall:text-indigo-60">matters.</span></span>
               </h1>
-              <p className="lead appear mt-5 max-w-[26rem] md:mt-7 short:!mt-3 short:max-w-[20rem]">Strategy, design and film for brands that want to be remembered, not just seen.</p>
+              <p className="lead appear mt-5 max-w-[26rem] md:mt-7 short:!mt-3 short:max-w-[20rem]">Strategy, design and film for brands that want to be remembered.</p>
               <Link href="/work" className="btn btn-secondary appear pointer-events-auto mt-6 md:mt-8 short:!mt-4">
                 See our work <ArrowRight aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
               </Link>

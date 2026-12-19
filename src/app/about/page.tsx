@@ -31,7 +31,10 @@ export default function AboutPage() {
               <p>At a business conference in 2024, Rayan met entrepreneurs whose products were hard to discover. Generic templates and disconnected campaigns kept good businesses invisible.</p>
               <p>Zywo grew out of that. Research, creative direction and production sit in one team, so your brand, campaign and website work toward the same goal.</p>
             </div>
-            <blockquote className="title-2 mt-10 max-w-xl font-head font-semibold text-indigo" data-reveal>“Advertising without data is guesswork. Advertising without creative craft is invisible.”</blockquote>
+            <blockquote className="title-2 mt-10 max-w-xl font-head font-semibold text-indigo" data-reveal>
+              <p>“The world’s attention span is shrinking every day. To make your brand memorable, you need to think different. Because{" "}
+                <a href="https://www.instagram.com/explore/tags/every_impression_matters/" target="_blank" rel="noopener noreferrer" className="text-peri underline decoration-2 underline-offset-4 transition-colors hover:text-indigo">#every_impression_matters</a>.”</p>
+            </blockquote>
             <div className="mt-8" data-reveal><ArrowLink href="/rayan-hany" variant="link">Meet Rayan</ArrowLink></div>
           </div>
         </section>

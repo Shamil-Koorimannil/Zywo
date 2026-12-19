@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import Footer from "@/components/Footer";
 import { Beat, Poster, delay } from "@/components/ui";
 import { testimonials } from "@/data/people";
@@ -33,15 +33,10 @@ function Tile({ slug, n, work, sizes, eager = false }: { slug: string; n: number
   return (
     <a href={work.link} target="_blank" rel="noopener noreferrer" className="group relative block overflow-hidden rounded-lg outline-offset-4">
       {img}
-      <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/0 to-ink/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
-      <span aria-hidden="true" className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/85 text-indigo backdrop-blur transition-opacity duration-300 group-hover:opacity-0">
-        <Instagram className="size-[18px]" />
+      <span aria-hidden="true" className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white/85 text-indigo backdrop-blur transition-colors duration-300 group-hover:bg-white">
+        {work.reel ? <Play className="size-3.5 translate-x-px fill-current" strokeWidth={0} /> : <Instagram className="size-[18px]" />}
       </span>
-      <span className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between gap-2 rounded-full bg-white py-1.5 pl-4 pr-1.5 text-sm font-medium text-indigo opacity-0 shadow-float transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-        <span className="flex min-w-0 items-center gap-2"><Instagram className="size-4 shrink-0" />{work.reel ? "Play the reel" : "See the post"}</span>
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-indigo text-white">{work.reel ? <Play aria-hidden="true" className="size-3.5 translate-x-px fill-current" strokeWidth={0} /> : <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />}</span>
-      </span>
-      <span className="sr-only">: {work.alt}. Opens Instagram in a new tab.</span>
+      <span className="sr-only">{work.reel ? "Play the reel" : "See the post"}: {work.alt}. Opens Instagram in a new tab.</span>
     </a>
   );
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { contactEmail, hours, hubLocation, phone, phoneHref, whatsapp } from "@/data/contact";
+import { contactEmail, phone, phoneHref } from "@/data/contact";
 import { Lockup } from "./Logo";
+import Socials from "./Socials";
 import { Orb } from "./Glass";
 import { ArrowLink, Beat } from "./ui";
 
@@ -24,8 +25,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
           <div className="grid gap-10 border-t border-peri-60 pt-10 md:grid-cols-[1.4fr_1fr_1.2fr]">
             <div>
               <Link href="/" aria-label="Zywo home" className="inline-block text-indigo"><Lockup className="h-10 w-auto" /></Link>
-              <p className="mt-4 text-sm text-muted">{hubLocation}</p>
-              <p className="mt-1 text-sm text-muted">{hours}</p>
+              <Socials className="mt-6 max-w-md" />
             </div>
             <nav aria-label="Footer">
               <ul className="-my-2 grid grid-cols-2 gap-x-6">
@@ -35,7 +35,6 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
             <ul className="-my-2 grid content-start text-[15px] font-medium text-indigo md:justify-self-end">
               <li><a href={`mailto:${contactEmail}`} className="inline-block py-2 hover:text-indigo-60">{contactEmail}</a></li>
               <li><a href={phoneHref} className="inline-block py-2 hover:text-indigo-60">{phone}</a></li>
-              <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-block py-2 hover:text-indigo-60">WhatsApp</a></li>
             </ul>
           </div>
           <p className="mt-12 text-xs text-muted">© {new Date().getFullYear()} Zywo. All rights reserved.</p>

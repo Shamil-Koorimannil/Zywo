@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CircleAlert, Plus, X } from "lucide-react";
 import { Lockup } from "@/components/Logo";
 import { contactEmail, enquiryServices, whatsapp } from "@/data/contact";
+import { saveToSheet } from "@/lib/sheet";
 
 const OTHER = "Other";
 const chip = "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-medium leading-5 transition-colors duration-200 sm:px-4 sm:py-2.5 sm:text-[15px]";
@@ -60,6 +61,7 @@ export default function ContactForm() {
     if (needs.length) lines.push(`Services: ${needs.join(", ")}`);
     const text = encodeURIComponent([...lines, "", get("message")].join("\n"));
     const email = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email";
+    saveToSheet("Sales", { Name: get("name"), Business: get("brand"), Services: needs.join(", "), Notes: get("message"), "Sent by": email ? "Email" : "WhatsApp" });
     if (email) location.href = `mailto:${contactEmail}?subject=${encodeURIComponent("Quote request")}&body=${text}`;
     else window.open(`${whatsapp}?text=${text}`, "_blank", "noopener");
     setOpened(email ? "your email app" : "WhatsApp");

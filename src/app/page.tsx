@@ -20,11 +20,11 @@ export default function Home() {
         <ServiceCards />
         <Clients />
         <section id="approach" className="shell band">
-          <SectionHeader eyebrow="Approach" title="From data" accent="to remembered." aside="Four steps, always in this order." />
+          <SectionHeader eyebrow="Approach" title="Strategy" accent="first." aside="Four steps, always in this order." />
           <Steps />
         </section>
         <section id="packages" className="shell pb-16 md:pb-24">
-          <SectionHeader eyebrow="Partnerships" title="Pick a starting point," accent="grow from there." />
+          <SectionHeader eyebrow="Partnerships" title="Pick a starting point." />
           <Packages />
         </section>
         <Testimonials />

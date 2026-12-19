@@ -5,7 +5,7 @@ import { PageHero, Poster, SectionHeader, delay } from "@/components/ui";
 import { crafts } from "@/data/people";
 import Apply from "./Apply";
 
-export const metadata: Metadata = { title: "Careers", description: "No open roles at Zywo right now. Send your work, and we’ll write when something fits." };
+export const metadata: Metadata = { title: "Careers", description: "Make work people remember at Zywo. Send us your work and say hello." };
 
 /* Real pieces from the studio: what a new person would be making. */
 const made: [slug: string, n: number, alt: string][] = [
@@ -27,8 +27,8 @@ export default function CareersPage() {
   return (
     <>
       <main id="main">
-        <PageHero eyebrow="Careers" title="No open roles," accent="still saying hello." art={<Panes className="w-full max-md:w-64" />}>
-          We’re not hiring for a specific role right now. We still love meeting people who care about craft, so send us your work and we’ll write when something fits.
+        <PageHero eyebrow="Careers" title="Bring your" accent="best work." art={<Panes className="w-full max-md:w-64" />}>
+          We’re always looking for people who care about craft. Show us what you make, tell us what you’re great at, and when the right project comes along, you’ll be the first we call.
           <div className="mt-8"><a href="#apply" className="btn btn-primary">Send your work</a></div>
         </PageHero>
 
@@ -76,7 +76,7 @@ export default function CareersPage() {
             <div>
               <p className="eyebrow mb-3">Send your work</p>
               <h2 className="display-l">Show us <span className="text-peri">what you make.</span></h2>
-              <p className="lead mt-5 max-w-md">Share a link and a few lines. We read every portfolio and get in touch when a role opens that suits you. Your email app opens with it all filled in, so you can attach a CV too.</p>
+              <p className="lead mt-5 max-w-md">Fill in the card. We read every portfolio and get in touch when there’s a fit. Your email app opens with it all filled in, so you can attach a CV too.</p>
             </div>
             <Apply />
           </div>

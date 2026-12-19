@@ -31,7 +31,7 @@ export default function ServicesPage() {
           ))}
         </div>
         <section id="packages" className="shell band">
-          <SectionHeader eyebrow="Partnerships" title="Pick a starting point," accent="grow from there." />
+          <SectionHeader eyebrow="Partnerships" title="Pick a starting point." />
           <Packages />
         </section>
       </main>

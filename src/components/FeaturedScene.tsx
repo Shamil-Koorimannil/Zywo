@@ -35,7 +35,24 @@ export default function FeaturedScene({ projects }: { projects: Item[] }) {
     let aw = 1, ah = 1, w = 1, gap = 1;
     let mx = 0, my = 0, tx = 0, ty = 0;
 
+    const texts = [...root.querySelectorAll<HTMLElement>("[data-text]")];
+    const summaries = [...root.querySelectorAll<HTMLElement>("[data-summary]")];
+    const stacked = matchMedia("(max-width: 767.9px), (max-aspect-ratio: 94.99/100)");
+    let fitting = false;
+
+    /* Phones: the posters end just above the tallest text, so they never cover it. On very short
+       screens the summary steps aside to leave the posters enough room. */
+    function fit() {
+      if (!stacked.matches) { root!.style.removeProperty("--tb"); summaries.forEach((s) => { s.style.display = ""; }); return; }
+      const panel = area.parentElement!.clientHeight;
+      const place = () => root!.style.setProperty("--tb", `${Math.ceil(Math.max(...texts.map((t) => t.offsetHeight)) + 96 + 20)}px`);
+      summaries.forEach((s) => { s.style.display = ""; });
+      place();
+      if (area.clientHeight < panel * 0.38) { summaries.forEach((s) => { s.style.display = "none"; }); place(); }
+    }
+
     function measure() {
+      if (!fitting) { fitting = true; fit(); fitting = false; }
       aw = area.clientWidth; ah = area.clientHeight;
       const narrow = aw < 600;
       w = Math.min(aw * (narrow ? 0.48 : 0.4), ah * (narrow ? 0.68 : ah < 560 ? 0.48 : 0.56));
@@ -105,6 +122,7 @@ export default function FeaturedScene({ projects }: { projects: Item[] }) {
     };
     const ro = new ResizeObserver(measure);
     ro.observe(area);
+    ro.observe(area.parentElement!);
     addEventListener("scroll", onScroll, { passive: true });
     root.addEventListener("pointermove", onMove);
     return () => { ro.disconnect(); cancelAnimationFrame(raf); removeEventListener("scroll", onScroll); root.removeEventListener("pointermove", onMove); };
@@ -118,14 +136,14 @@ export default function FeaturedScene({ projects }: { projects: Item[] }) {
       ))}
       <div className="p-2 md:p-3 pin:sticky pin:top-0 pin:h-[100svh]">
         <div className="relative grid gap-12 overflow-hidden rounded-xl border border-hairline bg-diagonal py-10 pin:block pin:h-full pin:py-0">
-          <div data-area aria-hidden="true" className="pointer-events-none absolute hidden pin:block wide:inset-y-0 wide:left-[38%] wide:right-[3%] tall:inset-x-0 tall:top-14 tall:h-[50%]" />
+          <div data-area aria-hidden="true" className="pointer-events-none absolute hidden pin:block wide:inset-y-0 wide:left-[38%] wide:right-[3%] tall:inset-x-0 tall:top-14 tall:bottom-[var(--tb,50%)]" />
           {projects.map((p, i) => (
             <article key={p.slug} data-project data-state={i === 0 ? "on" : "before"} style={{ zIndex: n - i }} className="group/p pin:pointer-events-none pin:absolute pin:inset-0">
               <Link href={`/work/${p.slug}`} className="group grid gap-8 px-5 md:px-8 xl:px-14 pin:absolute pin:inset-0 pin:block pin:rounded-xl pin:-outline-offset-4 pin:group-data-[state=on]/p:pointer-events-auto pin:group-data-[state=after]/p:invisible pin:group-data-[state=before]/p:invisible">
-                <div className="pin:absolute wide:pin:left-8 wide:pin:top-1/2 wide:pin:w-[32%] wide:pin:-translate-y-1/2 xl:wide:pin:left-14 tall:pin:inset-x-5 tall:pin:bottom-24">
+                <div data-text className="pin:absolute wide:pin:left-8 wide:pin:top-1/2 wide:pin:w-[32%] wide:pin:-translate-y-1/2 xl:wide:pin:left-14 tall:pin:inset-x-5 tall:pin:bottom-24">
                   <p className="swap text-[15px] font-medium text-muted">{p.client}</p>
                   <h3 className="display-l swap mt-2 md:mt-3" style={{ "--s": "50ms" } as React.CSSProperties}>{p.title}</h3>
-                  <p className="lead swap mt-3 max-w-sm md:mt-4 short:pin:hidden" style={{ "--s": "100ms" } as React.CSSProperties}>{p.summary}</p>
+                  <p data-summary className="lead swap mt-3 max-w-sm md:mt-4 short:pin:hidden" style={{ "--s": "100ms" } as React.CSSProperties}>{p.summary}</p>
                   <div className="swap mt-5 flex items-center gap-4 md:mt-8" style={{ "--s": "150ms" } as React.CSSProperties}>
                     <span className="grid size-12 shrink-0 place-items-center rounded-full bg-indigo text-white transition-colors duration-200 group-hover:bg-indigo-80">
                       <ArrowRight aria-hidden="true" className="size-5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={1.75} />
@@ -133,7 +151,7 @@ export default function FeaturedScene({ projects }: { projects: Item[] }) {
                     <span className="text-[15px] text-muted">{p.kind}</span>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-3 md:gap-5 pin:absolute pin:block pin:[perspective:1500px] wide:pin:inset-y-0 wide:pin:left-[38%] wide:pin:right-[3%] tall:pin:inset-x-0 tall:pin:top-14 tall:pin:h-[50%]">
+                <div className="grid grid-cols-3 gap-3 md:gap-5 pin:absolute pin:block pin:[perspective:1500px] wide:pin:inset-y-0 wide:pin:left-[38%] wide:pin:right-[3%] tall:pin:inset-x-0 tall:pin:top-14 tall:pin:bottom-[var(--tb,50%)]">
                   {ORDER.map((k, c) => (
                     <div key={k} data-card className="pin:invisible pin:absolute pin:left-1/2 pin:top-1/2 pin:-ml-[calc(var(--w,0px)/2)] pin:-mt-[calc(var(--w,0px)*0.625)] pin:w-[var(--w,0px)] pin:will-change-transform" style={{ zIndex: c === 1 ? 2 : 1 }}>
                       <Poster slug={p.slug} n={k} alt={p.alts[k - 1]} sizes="(min-width: 768px) 24vw, 46vw" className="rounded-md" />
